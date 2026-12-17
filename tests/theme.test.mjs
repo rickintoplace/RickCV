@@ -190,6 +190,7 @@ if (!browser) {
 <script>
   var data = RickCVModel.createExample("de");
   data.languages.show = true; data.references.show = true; data.mobilitySB.show = true;
+  data.skills.items.push({ name: "Ohne Bewertung", rank: 0 });
   data.theme = { slug: "clean", name: "", css: "", source: "builtin" };
   RickCVRender.render(document, data);
 </script></body></html>`);
@@ -324,6 +325,12 @@ if (!browser) {
     ok(dom.includes('id="rickcv-theme"'), "Theme wird als Stil-Knoten eingesetzt");
     ok(/@layer theme \{/.test(dom), "Theme liegt in der oberen Kaskadenebene");
     ok(dom.includes("Harald Töpfer"), "Beispieldaten sind im Dokument");
+
+    //  Rang 0 heisst "nicht angegeben": nur der Name, keine leeren Punkte.
+    const unrated = dom.match(/<ul class="skills" data-unrated[^>]*>[\s\S]*?<\/ul>/);
+    ok(unrated && unrated[0].includes("Ohne Bewertung"), "Kenntnis ohne Bewertung trägt data-unrated");
+    ok(unrated && !unrated[0].includes('class="rank"'), "Kenntnis ohne Bewertung zeigt keine Punkte");
+    ok(dom.includes('class="rank"'), "bewertete Kenntnisse zeigen ihre Punkte weiter");
   }
 
   server.kill();

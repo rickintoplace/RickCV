@@ -135,7 +135,7 @@ Field by field:
 | `events[].dateMode` | `"auto"` (default), `"range"`, `"start"`, `"none"` — for entries without a period |
 | `events[].description` | paragraphs, as a list of strings (a single string is split at its line breaks) |
 | `events[].list` | bullet points |
-| `skills.items[].rank` | 0 to 5; **0 means "not stated"** and is the honest choice when you do not know |
+| `skills.items[].rank` | 0 to 5; **0 means "not stated"**: the skill shows without dots. The honest choice when you do not know |
 | `photo.src` | a `data:` URI; please keep it under a megabyte. Web addresses (`https://…`) are not loaded — neither here nor in `projects.items[].img` or `coverLetter.signatureImg` |
 
 German documents use German headings by default (`locale: "de"`), including the

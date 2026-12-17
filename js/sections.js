@@ -473,10 +473,10 @@
         addLabel: t("addSkill"),
         blank: { name: "", rank: 3 },
         title: function (item) { return item.name; },
-        badge: function (item) { return item.rank + "/5"; },
+        badge: function (item) { return Number(item.rank) > 0 ? item.rank + "/5" : "–"; },
         body: function (container, index, path, refresh) {
           nameFirst(container, path, refresh);
-          var rank = F.range(path + ".rank", t("level"), 0.5, 5, 0.5, " / 5");
+          var rank = F.range(path + ".rank", t("level"), 0, 5, 0.5, " / 5");
           rank.querySelector("input").addEventListener("input", refresh);
           container.appendChild(rank);
         },

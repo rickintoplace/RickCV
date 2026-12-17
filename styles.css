@@ -991,6 +991,12 @@ body.photo-circle .resume_wrapper .resume_left .resume_image {
   grid-row: 1;
 }
 
+/*  Ohne Bewertung (Rang 0) gibt es keine Punkte; der Name nimmt dann die
+    ganze Breite, statt hinter einer leeren Spalte eingerueckt zu stehen. */
+.skills[data-unrated] .skill-description {
+  grid-column: 1 / -1;
+}
+
 /*  Getrennt wird nach Silben, nicht irgendwo: "anywhere" machte aus
     "Verhandlungsführung" ein "Verhandlungsführu" mit "ng" darunter. Nur ein
     Wort, das allein breiter ist als die Zeile, bricht noch hart. */

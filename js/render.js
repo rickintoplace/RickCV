@@ -462,12 +462,15 @@
       '<g class="rank-full" clip-path="url(#' + clip + ')">' + circles + "</g></svg>";
   }
 
+  //  Rang 0 heisst "nicht angegeben" (AGENTS.md): dann steht nur der Name da,
+  //  ohne fuenf leere Punkte, die wie "kann ich gar nicht" aussaehen. Die
+  //  Kenntnis traegt data-unrated, damit ein Theme sie anders setzen kann.
   function skillBlock(list) {
     return list.map(function (skill, index) {
-      var ratio = (Math.max(0, Math.min(5, Number(skill.rank) || 0)) / 5) * 100;
-      return '<ul class="skills"' + edit("skills.items." + index) + ">" +
-        '<li class="skill-description">' + esc(skill.name) + "</li>" +
-        '<li class="rank">' + rankDots(ratio, index) + "</li></ul>";
+      var rank = Math.max(0, Math.min(5, Number(skill.rank) || 0));
+      var dots = rank > 0 ? '<li class="rank">' + rankDots((rank / 5) * 100, index) + "</li>" : "";
+      return '<ul class="skills"' + (rank > 0 ? "" : " data-unrated") + edit("skills.items." + index) + ">" +
+        '<li class="skill-description">' + esc(skill.name) + "</li>" + dots + "</ul>";
     }).join("");
   }
 

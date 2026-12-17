@@ -83,7 +83,8 @@ own name does not need to appear in the selector.
 Every block also carries `.resume_item`, every block heading `.resume_title`.
 
 Inside `[data-block="skills"]`, each skill is a `.skills` with `.skill-description`
-and `.rank`. A skill whose name would wrap in its column carries `[data-wide]` —
+and `.rank`. A skill without a rating (rank 0, "not stated") has no `.rank` and carries
+`[data-unrated]`; its name spans the row. A skill whose name would wrap in its column carries `[data-wide]` —
 the renderer measures that — and by default spans the full row. Likewise a language bar whose
 level does not fit into its fill carries `[data-level="outside"]`; the level then sits just
 behind the fill, in the empty part of the bar.
